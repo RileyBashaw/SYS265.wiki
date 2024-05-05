@@ -41,6 +41,6 @@ Start editing by pressing "s" when you're done, hit "esc" and type ":wq" to save
 
 Use the following command to reload.
 
-`_sudo systemctl reload postgresql-12_`
+`sudo systemctl reload postgresql-12`
 
 
