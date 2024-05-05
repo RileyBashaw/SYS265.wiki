@@ -5,6 +5,7 @@ Make sure that you have completed the Network Management Lab and that all VMs ar
 Used Resources from:
 https://www.opennms.com/horizon/ 
 https://www.webhostingchennai.co.in/blog/installing-opennms-on-centos-7/
+Chatgpt.com for troubleshooting
 
 
 
@@ -42,5 +43,48 @@ Start editing by pressing "s" when you're done, hit "esc" and type ":wq" to save
 Use the following command to reload.
 
 `sudo systemctl reload postgresql-12`
+
+
+Use the following commands to install OpenNMS along with it's dependencies:
+(Make sure you are Sudo or using Sudo to install the commands)
+
+yum -y install https://yum.opennms.org/repofiles/opennms-repo-stable-rhel7.noarch.rpm
+rpm --import https://yum.opennms.org/OPENNMS-GPG-KEY
+yum -y install opennms
+sudo yum -y install epel-release
+sudo yum -y install R-core
+sudo yum -y install yum-utils
+sudo yum-config-manager --disable opennms-repo-stable-*
+
+(Personally had difficulty with the first line, mistook rhel7 for having a "one" instead of "l".)
+
+
+
+sudo -u opennms vi /opt/opennms/etc/opennms-datasources.xml
+
+Use this command to access the XML config file. Change the password and name to what you set earlier for both admin and user.
+
+
+Additional Installations:
+
+sudo /opt/opennms/bin/runjava -s
+sudo /opt/opennms/bin/install -dis
+sudo systemctl enable --now opennms
+
+
+I had an issue when trying to enable opennms, where "sudo /opt/opennms/bin/install -dis" seemed to have worked, but I got an error when trying to enable.
+
+I was able to fix it by running the command as opennms:
+
+sudo -u opennms /opt/opennms/bin/install -dis
+
+
+
+
+
+
+
+
+
 
 
