@@ -8,11 +8,12 @@ Move-ADobject 'CN=object_name,OU=OU_name,DC=domain,DC=domain(local)' -TargetPath
 Remove-ADOrganizationalUnit -Identity "OU=OU_name,DC=domain,DC=domain(local)" -Recursive -Confirm:$false
 
 I needed to allow permissions to be able to delete the Test OU:
-# Get the OU object
+ Get the OU object
 $OU = Get-ADOrganizationalUnit -Identity "OU=YourOU,DC=YourDomain,DC=com"
 
-# Grant permission to delete OUs
+ Grant permission to delete OUs
 $OU | Set-ADOrganizationalUnit -ProtectedFromAccidentalDeletion:$false
+
 
 
 Next we are going to create a share on MGMT01: To do this, first I will be going to server manager:
@@ -31,6 +32,7 @@ Name the share "Software" and remember the share name (In my case, \\mgmt01-rile
 Copy the installer into it and check it out on the wks01 system after adding it as a network storage location!
 
 
+#Creating The Share
 
 Now for Group Policy Management:
 
@@ -42,6 +44,7 @@ Then, right-click your new "Deploy SW" and get to the Group Policy Management Ed
 
 Here, under computer configuration, policies, software settings, right click on software installation. After doing so, go to your network location for the putty installer and assign it to deploy.
 
+#Testing The Policy
 
 After this, I went to WKS01-riley to test my new policy.
 
