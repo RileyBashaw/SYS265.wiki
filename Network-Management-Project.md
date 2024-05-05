@@ -23,8 +23,8 @@ Enter your desired password for the user you create with the last command (It wi
 
 Create the password for the postgres user._
 
-`sudo -i -u postgres createdb -O opennms opennms_`
-`sudo -i -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'SPAdmin802';"`
+sudo -i -u postgres createdb -O opennms opennms_
+sudo -i -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'SPAdmin802';"
 
 
 SPAdmin802 is the password set for the postgres user.
